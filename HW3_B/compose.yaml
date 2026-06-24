@@ -1,0 +1,31 @@
+# HW3_B compose.yaml — local development.
+# Runs the API against the university-hosted Qdrant/Postgres endpoints.
+# network_mode: host keeps localhost access simple and avoids Docker DNS aliases;
+# connection strings below must therefore use IP addresses, not service names.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: qbc12-hw03-b-api-local
+    env_file:
+      - .env
+    environment:
+      BUNDLE_DIR: /app/bundle
+      BUNDLE_DEVICE: cpu
+      MODEL_SOURCE: baked
+      QDRANT_URL: http://185.50.38.163:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-qbc12_corpus}
+      DATABASE_HOST: 185.50.38.163
+      DATABASE_PORT: ${DATABASE_PORT:-32112}
+      DATABASE_NAME: ${DATABASE_NAME:-qbc12_hw03_encoder}
+      DATABASE_API_RO_PASSWORD: ${DATABASE_API_RO_PASSWORD}
+      DATABASE_URL: ${DATABASE_URL}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+      PORT: "8000"
+    network_mode: "host"
+    restart: unless-stopped

@@ -1,0 +1,49 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local tooling
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*credentials*
+*secret*
+SHARED.txt
+hw03_credentials_handout.csv
+
+# Kubernetes handouts and cluster access
+kubeconfig.yaml
+**/kubeconfig.yaml
+node-port.txt
+hw03_c_handout/
+hw03_c_handout.zip
+
+# Generated homework artifacts
+HW3_B/bundle/
+HW3_C/k8s/
+HW3_A/EVIDENCE/
+HW3_B/EVIDENCE/
+HW3_C/EVIDENCE/*
+!HW3_C/EVIDENCE/.gitkeep
+
+# Docker and OS noise
+*.log
+.DS_Store
+Thumbs.db
